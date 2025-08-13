@@ -1,0 +1,15 @@
+/* Custom styles for eClinic Ghana */
+body {
+    font-family: 'Poppins', sans-serif;
+}
+.card {
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.08);
+    border: 1px solid #e5e7eb;
+}
+.chatbox {
+    min-height: 120px;
+}
+/* Modal customizations */
+#appointmentModal, #paymentModal, #confirmationModal {
+    z-index: 50;
+}

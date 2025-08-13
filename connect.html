@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect with Doctors - eClinic Ghana</title>
+    <link rel="stylesheet" href="group83.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-poppins">
+    <nav class="bg-white shadow-md mb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-16 items-center">
+            <a href="group 46.html" class="text-2xl font-bold text-green-600">eClinic Ghana</a>
+            <ul class="flex space-x-8">
+                <li><a href="group 46.html" class="text-gray-700 hover:text-green-600 font-medium">Home</a></li>
+                <li><a href="#about" class="text-gray-700 hover:text-green-600 font-medium">About</a></li>
+                <li><a href="#contact" class="text-gray-700 hover:text-green-600 font-medium">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">Connect with Doctors</h1>
+        <p class="text-gray-600 mb-8 text-center">Find and connect with qualified doctors for your healthcare needs.</p>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-gray-50 p-6 rounded-lg shadow">
+                <h2 class="text-xl font-semibold text-green-700 mb-4">Available Doctors</h2>
+                <ul id="doctorList" class="space-y-4">
+                    <li class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <img src="IMAGE/kwame .jpg  " alt="Dr. Kwame Mensah" class="rounded-full w-12 h-12 object-cover border">
+                            <span class="font-medium text-gray-800">Dr. Kwame Mensah (General Practitioner)</span>
+                        </div>
+                        <button onclick="connectDoctor('Dr. Kwame Mensah')" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Connect</button>
+                    </li>
+                    <li class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <img src="IMAGE/ama .jpg" alt="Dr. Ama Boateng" class="rounded-full w-12 h-12 object-cover border">
+                            <span class="font-medium text-gray-800">Dr. Ama Boateng (Pediatrician)</span>
+                        </div>
+                        <button onclick="connectDoctor('Dr. Ama Boateng')" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Connect</button>
+                    </li>
+                    <li class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <img src="IMAGE/kojo .jpg" alt="Dr. Kojo Owusu" class="rounded-full w-12 h-12 object-cover border">
+                            <span class="font-medium text-gray-800">Dr. Kojo Owusu (Cardiologist)</span>
+                        </div>
+                        <button onclick="connectDoctor('Dr. Kojo Owusu')" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Connect</button>
+                    </li>
+                    <li class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <img src="IMAGE/efia .jpg" alt="Dr. Efua Asante" class="rounded-full w-12 h-12 object-cover border">
+                            <span class="font-medium text-gray-800">Dr. Efua Asante (Dermatologist)</span>
+                        </div>
+                        <button onclick="connectDoctor('Dr. Efua Asante')" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Connect</button>
+                    </li>
+                </ul>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-lg shadow">
+                <h2 class="text-xl font-semibold text-green-700 mb-4">Chat with Doctor</h2>
+                <div id="chatBox" class="border rounded-lg p-4 h-64 overflow-y-auto bg-white mb-4"></div>
+                <div class="flex">
+                    <input id="chatInput" type="text" placeholder="Type your message..." class="flex-1 border rounded-l-lg px-4 py-2 focus:outline-none">
+                    <button onclick="sendMessage()" class="bg-green-500 text-white px-4 py-2 rounded-r-lg hover:bg-green-600">Send</button>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-50 p-6 rounded-lg shadow mt-8" id="paymentSection" style="display:none;">
+            <h2 class="text-xl font-semibold text-green-700 mb-4">Mobile Money Payment</h2>
+            <form id="paymentForm" onsubmit="event.preventDefault(); processPayment();">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="mobileNumber">Mobile Number</label>
+                    <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700" id="mobileNumber" type="tel" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="network">Network</label>
+                    <select class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700" id="network" required>
+                        <option value="MTN">MTN Mobile Money</option>
+                        <option value="AirtelTigo">AirtelTigo Cash</option>
+                        <option value="Vodafone">Vodafone Cash</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="amount">Amount (GHS)</label>
+                    <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700" id="amount" type="number" min="1" value="50" required>
+                </div>
+                <button type="submit" class="w-full bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">Pay Now</button>
+            </form>
+            <div id="paymentStatus" class="mt-4 text-green-700 font-semibold"></div>
+        </div>
+    </div>
+    <script>
+        let currentDoctor = null;
+        let paymentMade = false;
+        function connectDoctor(name) {
+            currentDoctor = name;
+            document.getElementById('chatBox').innerHTML = `<div class='text-gray-600 mb-2'>Connected to <span class='font-bold text-green-700'>${name}</span>. Start your chat below.</div>`;
+            document.getElementById('paymentSection').style.display = 'block';
+            paymentMade = false;
+        }
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const chatBox = document.getElementById('chatBox');
+            if (!currentDoctor) {
+                alert('Please connect to a doctor first.');
+                return;
+            }
+            if (input.value.trim() !== '') {
+                if (!paymentMade) {
+                    alert('Please make payment before sending a message.');
+                    return;
+                }
+                chatBox.innerHTML += `<div class='text-right text-green-700 mb-2'><span class='bg-green-100 px-3 py-1 rounded-lg'>${input.value}</span></div>`;
+                input.value = '';
+                chatBox.scrollTop = chatBox.scrollHeight;
+                alert('Your message has been sent to the doctor!');
+            }
+        }
+        function processPayment() {
+            var mobile = document.getElementById('mobileNumber').value;
+            var network = document.getElementById('network').value;
+            var amount = document.getElementById('amount').value;
+            var status = document.getElementById('paymentStatus');
+            if(mobile && network && amount) {
+                status.textContent = `Payment of GHS ${amount} via ${network} for ${currentDoctor} submitted!`;
+                paymentMade = true;
+                alert('Payment successful! You can now send messages to the doctor.');
+            } else {
+                status.textContent = 'Please fill all payment details.';
+            }
+        }
+    </script>
+</body>
+</html>
